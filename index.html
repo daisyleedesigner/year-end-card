@@ -52,7 +52,9 @@ textarea{resize:none;line-height:1.65}
 .spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--se);font-size:7cqw;line-height:1;color:#4a2e22;white-space:nowrap}
 .bgimg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .orn{position:absolute;top:-3%;transform-origin:50% 0;animation:sw var(--t,4s) ease-in-out infinite alternate;cursor:pointer;filter:drop-shadow(0 6px 6px #2e3a2a33)}
-.orn img{display:block;width:100%}
+
+.orn img{display:block;width:100%;margin-top:calc(var(--cut,0cqw) * -1);clip-path:inset(var(--cut,0cqw) 0 0 0)}
+.garland{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
 @keyframes sw{from{rotate:calc(var(--a,5deg) * -1)}to{rotate:var(--a,5deg)}}
 .orn.hit{animation:hit 1.4s cubic-bezier(.3,1.6,.4,1)}
 @keyframes hit{0%{rotate:0}20%{rotate:-24deg}45%{rotate:16deg}70%{rotate:-8deg}100%{rotate:0}}
@@ -87,16 +89,18 @@ textarea{resize:none;line-height:1.65}
   <div class="book">
    <div class="pages"></div>
    <div class="cover" id="cover">
-    <div class="spine" aria-hidden="true"><span>Happy new year</span></div>
+    
     <div class="art">
     <div class="lay" data-d="5"><img class="bgimg" src="book.webp" alt="민트색 크리스마스 책 표지 일러스트"></div>
     <div class="title" id="ttl"><p class="s1">merry<br>year-end</p><h1><span style="white-space:nowrap"><em>2026</em>년</span><br><span style="white-space:nowrap">고생했어요</span></h1><p class="s2">천천히, 하나씩<br>올해를 돌아봐요</p></div>
     <div class="lay" data-d="14">
-     <div class="orn" style="left:15%;width:8.5%;top:9%;--t:3.6s;--a:6deg"><img src="o1.png" alt=""></div>
-     <div class="orn" style="left:27%;width:6%;top:9%;--t:4.4s;--a:5deg"><img src="o2.png" alt=""></div>
-     <div class="orn" style="left:72%;width:8%;top:9%;--t:3.9s;--a:7deg"><img src="o3.png" alt=""></div>
-     <div class="sman" id="sman" style="left:13%;top:77%;width:21%"><img src="snowman.png" alt=""></div>
-     <div class="orn star" style="left:84%;width:8.5%;top:9%;--t:3.2s;--a:6deg"><img src="o4.png" alt=""></div>
+     <svg class="garland" viewBox="0 0 900 1350" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#wob)" fill="none" stroke-linecap="round"><polyline points="95,125.0 105,126.7 115,128.5 125,130.1 135,131.7 145,133.3 155,134.8 165,136.3 175,137.7 185,139.1 195,140.5 205,141.8 215,143.0 225,144.2 235,145.4 245,146.5 255,147.6 265,148.6 275,149.6 285,150.6 295,151.5 305,152.3 315,153.1 325,153.9 335,154.6 345,155.3 355,155.9 365,156.5 375,157.0 385,157.5 395,158.0 405,158.4 415,158.7 425,159.1 435,159.3 445,159.5 455,159.7 465,159.9 475,159.9 485,160.0 495,160.0 505,159.9 515,159.9 525,159.7 535,159.5 545,159.3 555,159.1 565,158.7 575,158.4 585,158.0 595,157.5 605,157.0 615,156.5 625,155.9 635,155.3 645,154.6 655,153.9 665,153.1 675,152.3 685,151.5 695,150.6 705,149.6 715,148.6 725,147.6 735,146.5 745,145.4 755,144.2 765,143.0 775,141.8 785,140.5 795,139.1 805,137.7 815,136.3 825,134.8 835,133.3 845,131.7 855,130.1 865,128.5 875,126.7 885,125.0" stroke="#5a3a2a" stroke-width="5.6"/><polyline points="95,125.0 105,126.7 115,128.5 125,130.1 135,131.7 145,133.3 155,134.8 165,136.3 175,137.7 185,139.1 195,140.5 205,141.8 215,143.0 225,144.2 235,145.4 245,146.5 255,147.6 265,148.6 275,149.6 285,150.6 295,151.5 305,152.3 315,153.1 325,153.9 335,154.6 345,155.3 355,155.9 365,156.5 375,157.0 385,157.5 395,158.0 405,158.4 415,158.7 425,159.1 435,159.3 445,159.5 455,159.7 465,159.9 475,159.9 485,160.0 495,160.0 505,159.9 515,159.9 525,159.7 535,159.5 545,159.3 555,159.1 565,158.7 575,158.4 585,158.0 595,157.5 605,157.0 615,156.5 625,155.9 635,155.3 645,154.6 655,153.9 665,153.1 675,152.3 685,151.5 695,150.6 705,149.6 715,148.6 725,147.6 735,146.5 745,145.4 755,144.2 765,143.0 775,141.8 785,140.5 795,139.1 805,137.7 815,136.3 825,134.8 835,133.3 845,131.7 855,130.1 865,128.5 875,126.7 885,125.0" stroke="#c9934f" stroke-width="3.6"/><polyline points="95,125.0 105,126.7 115,128.5 125,130.1 135,131.7 145,133.3 155,134.8 165,136.3 175,137.7 185,139.1 195,140.5 205,141.8 215,143.0 225,144.2 235,145.4 245,146.5 255,147.6 265,148.6 275,149.6 285,150.6 295,151.5 305,152.3 315,153.1 325,153.9 335,154.6 345,155.3 355,155.9 365,156.5 375,157.0 385,157.5 395,158.0 405,158.4 415,158.7 425,159.1 435,159.3 445,159.5 455,159.7 465,159.9 475,159.9 485,160.0 495,160.0 505,159.9 515,159.9 525,159.7 535,159.5 545,159.3 555,159.1 565,158.7 575,158.4 585,158.0 595,157.5 605,157.0 615,156.5 625,155.9 635,155.3 645,154.6 655,153.9 665,153.1 675,152.3 685,151.5 695,150.6 705,149.6 715,148.6 725,147.6 735,146.5 745,145.4 755,144.2 765,143.0 775,141.8 785,140.5 795,139.1 805,137.7 815,136.3 825,134.8 835,133.3 845,131.7 855,130.1 865,128.5 875,126.7 885,125.0" stroke="#f3e2bf" stroke-width="1.8" stroke-dasharray="4 6"/></g><g filter="url(#wob)"><circle cx="95" cy="125" r="5.5" fill="#d9a93c" stroke="#5a3a2a" stroke-width="1.2"/><circle cx="885" cy="125" r="5.5" fill="#d9a93c" stroke="#5a3a2a" stroke-width="1.2"/><circle cx="180" cy="139.4" r="4.2" fill="#d9a93c" stroke="#5a3a2a" stroke-width="1"/><circle cx="324" cy="154.8" r="4.2" fill="#d9a93c" stroke="#5a3a2a" stroke-width="1"/><circle cx="468" cy="160.9" r="4.2" fill="#d9a93c" stroke="#5a3a2a" stroke-width="1"/><circle cx="612" cy="157.7" r="4.2" fill="#d9a93c" stroke="#5a3a2a" stroke-width="1"/><circle cx="756" cy="145.1" r="4.2" fill="#d9a93c" stroke="#5a3a2a" stroke-width="1"/></g></svg>
+     <div class="orn" style="left:15.75%;width:8.5%;top:10.25%;--cut:1.88cqw;--t:3.6s;--a:6deg"><img src="o1.png" alt=""></div>
+     <div class="orn" style="left:33%;width:6%;top:11.39%;--cut:3.59cqw;--t:4.4s;--a:5deg"><img src="o2.png" alt=""></div>
+     <div class="orn" style="left:47.6%;width:8.8%;top:11.84%;--cut:4.27cqw;--t:4.1s;--a:6deg"><img src="o5.png" alt=""></div>
+     <div class="orn" style="left:64%;width:8%;top:11.61%;--cut:3.91cqw;--t:3.9s;--a:7deg"><img src="o3.png" alt=""></div>
+     <div class="sman" id="sman" style="left:11%;top:77.5%;width:20%"><img src="snowman.png" alt=""></div>
+     <div class="orn star" style="left:79.75%;width:8.5%;top:10.67%;--cut:2.5cqw;--t:3.2s;--a:6deg"><img src="o4.png" alt=""></div>
     </div>
     </div>
    </div>
