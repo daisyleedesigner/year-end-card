@@ -130,7 +130,7 @@ textarea{resize:none;line-height:1.65}
 #v-step.kbd .kick,#v-step.kbd .q h2,#v-step.kbd .big{transition:font-size .25s,min-height .25s}
 .kick{font-family:var(--se);font-size:clamp(56px,17vw,72px);line-height:.9;letter-spacing:-.03em;margin:0 0 14px;color:#fff;text-shadow:0 2px 30px #0000001a;-webkit-text-stroke:0}
 .kick{font-style:normal;color:var(--red)}
-.q h2{font-size:clamp(23px,6.6vw,27px);font-weight:700;line-height:1.35;letter-spacing:-.045em;margin:0 0 6px}
+.q h2{font-size:clamp(30px,8.6vw,36px);font-weight:700;line-height:1.28;letter-spacing:-.045em;margin:8px 0 10px}
 .q .s{color:#6f6f69;font-size:15px;margin:0 0 24px}
 .foot{position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:6;margin:auto;max-width:480px;padding:12px 22px max(14px,env(safe-area-inset-bottom));background:linear-gradient(#f5ecdc00,#f5ecdc 35%);transition:bottom .15s;display:flex;flex-direction:column;align-items:center}
 .foot .pill{width:100%;min-height:62px;font-size:17px;box-shadow:0 12px 30px -12px #0008}
@@ -183,10 +183,10 @@ textarea{resize:none;line-height:1.65}
 .top .ed{border:0;background:#fff;border-radius:99px;padding:6px 16px;font-size:13px;font-weight:600;min-height:36px;box-shadow:0 0 0 1px var(--line)}
 .mh{padding:14px 0 4px}
 .mh .kick{margin:0}
-.mh h1{font-size:clamp(24px,7vw,28px);font-weight:700;letter-spacing:-.045em;line-height:1.3;margin:6px 0 0}
+.mh h1{font-size:clamp(30px,8.6vw,36px);font-weight:700;letter-spacing:-.045em;line-height:1.28;margin:8px 0 0}
 .ex{display:inline-block;font-size:12px;color:#6f6f69;background:#ffffffa0;border-radius:99px;padding:3px 12px;margin-top:10px}
 .blk{border-radius:28px;padding:22px 20px;margin-top:14px}
-.lab{font-family:var(--se);font-size:30px;line-height:1;margin:0 0 14px;letter-spacing:-.02em}
+.lab{font-size:19px;font-weight:700;line-height:1.3;margin:0 0 14px;letter-spacing:-.04em}
 .lab small{font-family:var(--se);font-size:13px;color:#6f6f69;margin-left:8px;letter-spacing:-.02em}
 .feel{display:flex;flex-wrap:wrap;gap:8px}
 .feel span{--g:79,125,93;background:linear-gradient(135deg,rgba(var(--g),.28),rgba(var(--g),.12));backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);border:1px solid #ffffffb3;box-shadow:inset 0 1px 0 #ffffffd9,0 6px 16px -10px rgba(var(--g),.6);color:var(--ink);border-radius:99px;padding:7px 15px;font-size:16px;font-weight:600}
@@ -277,7 +277,8 @@ textarea{resize:none;line-height:1.65}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const GRP=window.RETRO_GROUP||"",LK=k=>GRP?GRP+"_"+k:k;
+const ls={get(k,d){try{const v=localStorage.getItem(LK(k));return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(LK(k),JSON.stringify(v))}catch(e){}}};
 const src=id=>/^https:\/\/[^"'<>\s]+$/.test(id||"")?id:"";
 const BK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 const ROT=["-4deg","3.5deg","-1.5deg"];
@@ -318,6 +319,7 @@ const W=[
 const POP=["family","move","health","travel","abroad","learn","newjob","creator","hobby","skin","money","happy","eat","mind","enjoy","balance","detox","camp","career"];
 const HOT=["family","move","skin","money","happy","eat","mind","enjoy","balance","detox","camp","career","travel"];
 W.sort((a,b)=>{const ia=POP.indexOf(a.k),ib=POP.indexOf(b.k);return (ia<0?99:ia)-(ib<0?99:ib)});
+if(Array.isArray(window.RETRO_WISHES)){const B=Object.fromEntries(W.map(w=>[w.k,w]));const N=window.RETRO_WISHES.filter(o=>B[o.k]).map(o=>({...B[o.k],l:o.l,q:o.q||B[o.k].q}));W.length=0;W.push(...N)}
 const wk=k=>W.find(x=>x.k===k);
 const cols2=L=>{const c=[[],[]];L.forEach((w,i)=>c[i%2].push(w));return c};
 const sty=w=>`--p:${w.p}`;
@@ -350,15 +352,15 @@ let step=0;
 const S=[
  {w:"hello",h:"먼저,<br>뭐라고 부르면 될까요?",s:"친구들에게 보일 이름이에요.",ok:()=>d.name.trim(),
   r:()=>`<input id="i-name" maxlength="16" placeholder="이름 또는 별명" value="${esc(d.name)}" autocomplete="nickname">`},
- {w:"feelings",h:"2026년도 어땠나요?",s:"떠오르는 단어를 마음껏 골라요.",ok:()=>d.feel.length,
+ {w:"feelings",h:"2026년도<br>어땠나요?",s:"떠오르는 단어를 마음껏 골라요.",ok:()=>d.feel.length,
   r:()=>{const all=[...FEEL,...d.feel.filter(f=>!FEEL.includes(f))];return `<div class="chips">${all.map(f=>`<button type="button" class="chip glass" data-f="${esc(f)}" aria-pressed="${d.feel.includes(f)}">${esc(f)}</button>`).join("")}</div>
   <form class="own" id="ownf"><input id="i-own" maxlength="10" placeholder="직접 쓰기"><button>추가</button></form><p class="hintx">${d.feel.length}개 골랐어요</p>`}},
  {w:"moments",h:"올해 기억에 남는<br>순간은 언제인가요?",s:"사진 세 장과 짧은 코멘트를 남겨요.",ok:()=>true,
   r:()=>`<div class="slots">${[0,1,2].map(n=>{const u=prev[n]||src(d.photos[n]);return `<label class="sl ${u?"f":"e"}" style="--r:${ROT[n]}">${u?`<img src="${u}" alt="">`:`<span class="pl">+</span>`}<input type="file" accept="image/*" data-pf="${n}" aria-label="${n+1}번째 사진 고르기">${u?`<button type="button" class="x" data-px="${n}" aria-label="${n+1}번째 사진 빼기">×</button><span class="tagp"><span id="tp${n}">${esc(d.moments[n])}</span></span>`:""}</label>`}).join("")}</div>
   <div class="caps">${[0,1,2].map(n=>`<div class="cap"><i>${n+1}</i><input data-mt="${n}" maxlength="40" placeholder="${["어떤 순간이었나요?","두 번째 순간","세 번째 순간"][n]}" value="${esc(d.moments[n])}"></div>`).join("")}</div>`},
- {w:"praise",h:"올해 나에게 칭찬 한마디",s:"작은 것도 좋아요. 나한테 말하듯이요.",ok:()=>true,
+ {w:"praise",h:"올해 나에게<br>칭찬 한마디",s:"작은 것도 좋아요. 나한테 말하듯이요.",ok:()=>true,
   r:()=>`<textarea class="big glass" id="i-praise" maxlength="300" placeholder="올해 정말 잘한 건…">${esc(d.praise)}</textarea>`},
- {w:"thanks",h:"올해 감사했던 점",s:"사람, 순간, 무엇이든 괜찮아요.",ok:()=>true,
+ {w:"thanks",h:"올해<br>감사했던 점",s:"사람, 순간, 무엇이든 괜찮아요.",ok:()=>true,
   r:()=>`<textarea class="big glass" id="i-thanks" maxlength="300" placeholder="고마웠던 건…">${esc(d.thanks)}</textarea>`},
  {w:"wishlist",h:"2027년은 어떤 한 해가<br>되길 바라나요?",s:"마음이 가는 것을 모두 골라요.",ok:()=>true,
   r:()=>`<p class="cnt" id="pc">${d.picks.length}개 골랐어요</p><div class="grid">${cols2(W).map(c=>`<div>${c.map(w=>`<button type="button" class="tile" data-p="${w.k}" aria-pressed="${d.picks.includes(w.k)}" ><img src="w_${w.k}.jpg" alt="" loading="lazy"><i class="ok"></i><span>${w.l}</span></button>`).join("")}</div>`).join("")}</div>`},
@@ -369,7 +371,7 @@ const S=[
 const V=$("v-step");
 function drawStep(){const q=S[step];if(!V._keep)V.classList.remove("kbd");
  V.innerHTML=`<div class="bar"><button class="bk" id="sb" aria-label="뒤로">${BK}</button><div class="chipc"><span>${step+1}/${S.length}</span><i>${S.map((_,i)=>`<b class="${i===step?"a":""}"></b>`).join("")}</i></div><span></span></div>
- <div class="q"><p class="kick">${q.w}</p><h2>${q.h}</h2><p class="s">${q.s}</p>${q.r()}</div>
+ <div class="q"><h2>${q.h}</h2><p class="s">${q.s}</p>${q.r()}</div>
  <div class="foot"><p class="err" id="serr" role="alert"></p><button class="pill" id="sn">${q.last?"완료":"다음"}</button></div>`;
  okBtn();V.classList.remove("on");void V.offsetWidth;V.classList.add("on");scrollTo(0,0);
  if(!V._keep){const f=V.querySelector("#i-name,#i-praise,#i-thanks,[data-wk],[data-we]");if(f){try{f.focus({preventScroll:true});const n=f.value.length;f.setSelectionRange&&f.setSelectionRange(n,n)}catch(e){}}}}
@@ -405,24 +407,23 @@ async function finish(){const b=$("sn");b.disabled=true;b.textContent="저장하
   const now=Date.now(),old=mine();
   const rec={id:myId||rid(),name:d.name.trim(),feel:d.feel,moments:d.moments.map(s=>s.trim()),photos,praise:d.praise.trim(),thanks:d.thanks.trim(),picks:d.picks,
    wishes:[...d.picks.map(k=>({k,t:(d.wishes[k]||"").trim()})).filter(w=>w.t),...d.extra.map(t=>({k:"etc",t:t.trim()})).filter(w=>w.t)],
-   g:old?.g??Math.floor(Math.random()*GR.length),at:old?.at||now,up:now};
+   g:old?.g??Math.floor(Math.random()*GR.length),at:old?.at||now,up:now,...(GRP?{grp:GRP}:{})};
   if(live)await db.doc("retros/"+rec.id).set(rec);
   myId=rec.id;ls.set("retroId",myId);ls.set("retroMine",rec);myLocal={...rec,prev:live?null:[...prev]};
-  try{localStorage.removeItem("retroDraft")}catch(e){}
+  try{localStorage.removeItem(LK("retroDraft"))}catch(e){}
   $("seemine").hidden=false;$("start").textContent="다시 쓰기";
   backTo=["v-intro"];drawMine();show("v-mine",false);
  }catch(err){$("serr").textContent=err?.code==="unsupported_type"?err.message:"저장이 안 됐어요. 편집 권한이 있는지 확인하고 다시 눌러 주세요.";b.disabled=false;b.textContent="완료"}}
 
 function photoUrl(r,n){return (r===myLocal&&r.prev&&r.prev[n])||src((r.photos||[])[n])}
 function full(r,own){const ws=r.wishes||[];
- return `<div class="mh"><p class="kick">${own?"my 2026":"dear 2026"}</p><h1>${esc(r.name)}의 2026 회고</h1></div>
- <div class="blk glass"><p class="lab">feelings<small>2026년도는</small></p><div class="feel">${(r.feel||[]).map(f=>`<span>${esc(f)}</span>`).join("")}</div></div>
- <div class="blk glass"><p class="lab">moments<small>기억에 남는 순간</small></p><div class="photos">${[0,1,2].map(n=>{const u=photoUrl(r,n),m=(r.moments||[])[n]||"";if(!u&&!m)return"";return `<div class="sl ${u?"f":"e"}" style="--r:${ROT[n]}">${u?`<img src="${u}" alt="${esc(m||"사진")}" data-z>`:""}<span class="tagp"><span>${esc(m)}</span></span></div>`}).join("")}</div></div>
- ${r.praise?`<div class="blk glass"><p class="lab">praise<small>나에게 칭찬</small></p><p class="quote">${esc(r.praise)}</p></div>`:""}
- ${r.thanks?`<div class="blk glass"><p class="lab">thanks<small>감사했던 점</small></p><p class="quote">${esc(r.thanks)}</p></div>`:""}
- <div class="next"><p class="kick">2027</p>
+ return `<div class="mh"><h1>${esc(r.name)}의<br>2026 회고</h1></div>
+ <div class="blk glass"><p class="lab">2026년도는</p><div class="feel">${(r.feel||[]).map(f=>`<span>${esc(f)}</span>`).join("")}</div></div>
+ <div class="blk glass"><p class="lab">기억에 남는 순간</p><div class="photos">${[0,1,2].map(n=>{const u=photoUrl(r,n),m=(r.moments||[])[n]||"";if(!u&&!m)return"";return `<div class="sl ${u?"f":"e"}" style="--r:${ROT[n]}">${u?`<img src="${u}" alt="${esc(m||"사진")}" data-z>`:""}<span class="tagp"><span>${esc(m)}</span></span></div>`}).join("")}</div></div>
+ ${r.praise?`<div class="blk glass"><p class="lab">나에게 칭찬</p><p class="quote">${esc(r.praise)}</p></div>`:""}
+ ${r.thanks?`<div class="blk glass"><p class="lab">감사했던 점</p><p class="quote">${esc(r.thanks)}</p></div>`:""}
+ <div class="next"><p class="lab">2027 Wish List</p>
   ${(r.picks||[]).length?`<div class="mini">${r.picks.map(k=>{const w=wk(k);return w?`<div><img src="w_${k}.jpg" alt=""><b>${w.l}</b></div>`:""}).join("")}</div>`:""}
-  <p class="lab">wish list<small>2027 Wish List</small></p>
   <ul class="wl">${ws.length?ws.map((w,i)=>`<li><i>${i+1}</i><div>${w.k!=="etc"&&wk(w.k)?`<small>${wk(w.k).l}</small>`:""}${esc(w.t)}</div></li>`).join(""):'<li>아직 Wish List가 없어요</li>'}</ul></div>`}
 function drawMine(){const r=mine();if(!r){show("v-intro");return}
  $("v-mine").innerHTML=`<div class="top"><button class="bk" data-back aria-label="처음으로">${BK}</button><button class="ed" id="edit">수정하기</button></div>${full(r,1)}
@@ -444,7 +445,7 @@ function cardHtml(r,i){const g=GR[(r.g??i)%GR.length];const ws=r.wishes||[];
   <div class="more"><button type="button" data-open="${i}">전체 보기</button></div></div></div></div>`}
 function drawAll(){const L=others();
  $("v-all").innerHTML=`<div class="top"><button class="bk" data-back aria-label="내 회고로">${BK}</button></div>
- <div class="mh"><p class="kick">everyone</p><h1>모두의 회고</h1></div>
+ <div class="mh"><h1>모두의<br>2026 회고</h1></div>
  ${L.length?`<div class="deck" id="deck">${L.map(cardHtml).join("")}</div>
  <div class="nav"><button id="pv" aria-label="이전">←</button><div class="dots" id="dots">${L.map((_,i)=>`<i class="${i===cur?"a":""}"></i>`).join("")}</div><button id="nx" aria-label="다음">→</button></div>`:`<p class="none">아직 다른 회고가 없어요.<br>친구에게 링크를 보내 보세요.</p>`}
  <p class="st">${live?"":"아직 저장소가 연결되지 않았어요."}</p>`;
@@ -494,7 +495,7 @@ db={doc:p=>{const[t,id]=p.split("/");return{set:async d=>{const row=t==="retros"
 assets={upload:async b=>{const name=Date.now().toString(36)+Math.random().toString(36).slice(2,8)+".jpg";const{error}=await sb.storage.from("photos").upload(name,b,{contentType:"image/jpeg",upsert:false});if(error)throw error;return{id:sb.storage.from("photos").getPublicUrl(name).data.publicUrl}}};
 live=true;
 const loadR=async()=>{const{data,error}=await sb.from("retros").select("id,data");if(error)return;
- cards=data.map(r=>({...r.data,id:r.id})).sort((a,b)=>(a.at||0)-(b.at||0));
+ cards=data.map(r=>({...r.data,id:r.id})).filter(c=>(c.grp||"")===GRP).sort((a,b)=>(a.at||0)-(b.at||0));
  if(cards.find(c=>c.id===myId))myLocal=null;$("seemine").hidden=!mine();
  if(curView==="v-all")drawAll();if(curView==="v-detail")drawDetail();if(curView==="v-mine")drawMine()};
 const loadN=async()=>{const{data,error}=await sb.from("notes").select("data");if(error)return;notes=data.map(r=>r.data);if(curView==="v-detail")drawDetail()};
