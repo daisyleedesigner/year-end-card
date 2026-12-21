@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>우리들의 연말 카드</title>
 <meta name="claude:search" content="연말 회고와 내년 위시리스트를 단계별로 적는 모바일 온보딩. 첫 화면은 민트색 크리스마스 책 표지 일러스트에 장식이 흔들리고 시작하면 책이 펼쳐지며, 감정 키워드, 기억에 남는 순간 사진 3장, 나에게 칭찬, 감사한 점을 적은 뒤 수채화 일러스트 타일로 내년 위시를 고르고 Wish List를 적는다. 다 쓰면 친구들의 회고 카드를 넘겨 볼 수 있다.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap">
 <style>
+@font-face{font-family:"29CM Editorial";src:url("29CM-Editorial-300.woff2") format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"29CM Editorial";src:url("29CM-Editorial-400.woff2") format("woff2");font-weight:400;font-display:swap}
-:root{color-scheme:light;--red:#4f7d5d;--mint:#9fcfb3;--pinkw:#f3b9c0;--gold:#d9a93c;--paper2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");--bg:#f5ecdc;--ink:#3a2a22;--mute:#8a7666;--line:#e6d8c2;--glass:#fffaf0c7;--se:"Instrument Serif",serif;--peach:#f3b9c0;--sage:#a9d4b8;--sky:#a9bdec}
+@font-face{font-family:"29CM Editorial";src:url("29CM-Editorial-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"29CM Editorial";src:url("29CM-Editorial-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"29CM Editorial";src:url("29CM-Editorial-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--red:#4f7d5d;--mint:#9fcfb3;--pinkw:#f3b9c0;--gold:#d9a93c;--paper2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");--bg:#fffcf3;--ink:#3a2a22;--mute:#8a7666;--line:#e6d8c2;--glass:#fffaf0c7;--se:"29CM Editorial",sans-serif;--peach:#f3b9c0;--sage:#a9d4b8;--sky:#a9bdec}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper2),var(--bg);color:var(--ink);font:16px/1.55 "Pretendard",-apple-system,system-ui,sans-serif;letter-spacing:-.02em;overflow-x:clip;-webkit-tap-highlight-color:transparent;min-height:100vh}
+body{margin:0;background:var(--paper2),var(--bg);color:var(--ink);font:16px/1.55 "29CM Editorial",sans-serif;letter-spacing:-.02em;overflow-x:clip;-webkit-tap-highlight-color:transparent;min-height:100vh}
 body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 30% at 20% 12%,var(--peach),#0000 70%),radial-gradient(45% 35% at 85% 45%,var(--sage),#0000 70%),radial-gradient(40% 30% at 15% 85%,#d8e6b4,#0000 70%),radial-gradient(35% 25% at 90% 95%,#ffd0b0,#0000 70%);filter:blur(50px);opacity:.55}
 button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 button{cursor:pointer}
@@ -36,7 +37,7 @@ textarea{resize:none;line-height:1.65}
 <body>
 
 <style>
-#v-intro{max-width:none;position:relative;overflow:hidden;background:var(--paper2),#e5d6b9;height:100vh;height:100dvh}
+#v-intro{max-width:none;position:relative;overflow:hidden;background:var(--paper2),var(--bg);height:100vh;height:100dvh}
 #v-intro.on{display:block}
 .scene{position:absolute;inset:0;overflow:hidden;perspective:1800px;touch-action:manipulation}
 .book{position:absolute;left:50%;translate:-50% 0;top:max(0px,calc((100vh - 96px - min(100vw,560px) * 1.5) / 2));top:max(0px,calc((100dvh - 96px - min(100vw,560px) * 1.5) / 2));width:min(100vw,560px);aspect-ratio:2/3;container-type:inline-size;transform-style:preserve-3d;transform-origin:0 50%;transform:rotateY(78deg) scale(.9);transition:transform 1.5s cubic-bezier(.3,1.25,.4,1)}
@@ -48,7 +49,7 @@ textarea{resize:none;line-height:1.65}
 .art{position:absolute;inset:0;overflow:hidden}
 .bgimg{object-fit:cover}
 .spine{position:absolute;left:1.2%;width:9.5%;top:30%;bottom:31%;overflow:hidden;z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Mrs Saint Delafield",var(--se);font-size:7cqw;line-height:1;color:#4a2e22;white-space:nowrap}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--se);font-size:7cqw;line-height:1;color:#4a2e22;white-space:nowrap}
 .bgimg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .orn{position:absolute;top:-3%;transform-origin:50% 0;animation:sw var(--t,4s) ease-in-out infinite alternate;cursor:pointer;filter:drop-shadow(0 6px 6px #2e3a2a33)}
 .orn img{display:block;width:100%}
@@ -62,10 +63,10 @@ textarea{resize:none;line-height:1.65}
 .sman.hit{animation:hop .9s cubic-bezier(.3,1.6,.4,1)}
 @keyframes hop{0%{transform:none}30%{transform:translateY(-14%) scaleY(1.05)}60%{transform:translateY(0) scaleY(.93)}100%{transform:none}}
 @keyframes tw{50%{filter:brightness(1.2) drop-shadow(0 0 10px #ffe08a)}}
-.title{position:absolute;left:42%;width:21%;top:30.5%;height:34%;gap:.9em;transition-delay:1s;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .8s,transform .8s;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#4a2e22}
+.title{position:absolute;left:42%;width:21%;top:37.9%;height:34%;gap:.9em;transition-delay:1s;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .8s,transform .8s;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#4a2e22}
 #v-intro.ready .title{opacity:1;transform:none}
-.title .s1{font-family:var(--se);font-style:italic;font-size:1em;color:#4f7d5d;margin:0;line-height:1.2}
-.title h1{margin:0;font-family:"29CM Editorial","Pretendard",serif;font-size:1.55em;line-height:1.45;font-weight:400;letter-spacing:-.03em}
+.title .s1{font-family:var(--se);font-style:normal;font-size:1em;color:#4f7d5d;margin:0;line-height:1.2}
+.title h1{margin:0;font-family:var(--se);font-size:1.55em;line-height:1.45;font-weight:400;letter-spacing:-.03em}
 .title h1 em{font-style:normal;font-weight:400;font-size:1.25em;line-height:1;color:#4f7d5d;letter-spacing:-.02em}
 .title .s2{font-size:.72em;margin:0;color:#6a4a38;font-weight:500;line-height:1.45;word-break:keep-all}
 .snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -88,14 +89,14 @@ textarea{resize:none;line-height:1.65}
    <div class="cover" id="cover">
     <div class="spine" aria-hidden="true"><span>Happy new year</span></div>
     <div class="art">
-    <div class="lay" data-d="5"><img class="bgimg" src="book.jpg" alt="민트색 크리스마스 책 표지 일러스트"></div>
+    <div class="lay" data-d="5"><img class="bgimg" src="book.webp" alt="민트색 크리스마스 책 표지 일러스트"></div>
     <div class="title" id="ttl"><p class="s1">merry<br>year-end</p><h1><span style="white-space:nowrap"><em>2026</em>년</span><br><span style="white-space:nowrap">고생했어요</span></h1><p class="s2">천천히, 하나씩<br>올해를 돌아봐요</p></div>
     <div class="lay" data-d="14">
      <div class="orn" style="left:15%;width:8.5%;top:9%;--t:3.6s;--a:6deg"><img src="o1.png" alt=""></div>
      <div class="orn" style="left:27%;width:6%;top:9%;--t:4.4s;--a:5deg"><img src="o2.png" alt=""></div>
-     <div class="orn" style="left:57%;width:8%;top:9%;--t:3.9s;--a:7deg"><img src="o3.png" alt=""></div>
+     <div class="orn" style="left:72%;width:8%;top:9%;--t:3.9s;--a:7deg"><img src="o3.png" alt=""></div>
      <div class="sman" id="sman" style="left:13%;top:77%;width:21%"><img src="snowman.png" alt=""></div>
-     <div class="orn star" style="left:69%;width:8.5%;top:9%;--t:3.2s;--a:6deg"><img src="o4.png" alt=""></div>
+     <div class="orn star" style="left:84%;width:8.5%;top:9%;--t:3.2s;--a:6deg"><img src="o4.png" alt=""></div>
     </div>
     </div>
    </div>
@@ -124,7 +125,7 @@ textarea{resize:none;line-height:1.65}
 #v-step.kbd .bar{height:44px}
 #v-step.kbd .kick,#v-step.kbd .q h2,#v-step.kbd .big{transition:font-size .25s,min-height .25s}
 .kick{font-family:var(--se);font-size:clamp(56px,17vw,72px);line-height:.9;letter-spacing:-.03em;margin:0 0 14px;color:#fff;text-shadow:0 2px 30px #0000001a;-webkit-text-stroke:0}
-.kick{font-style:italic;color:var(--red)}
+.kick{font-style:normal;color:var(--red)}
 .q h2{font-size:clamp(23px,6.6vw,27px);font-weight:700;line-height:1.35;letter-spacing:-.045em;margin:0 0 6px}
 .q .s{color:#6f6f69;font-size:15px;margin:0 0 24px}
 .foot{position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:6;margin:auto;max-width:480px;padding:12px 22px max(14px,env(safe-area-inset-bottom));background:linear-gradient(#f5ecdc00,#f5ecdc 35%);transition:bottom .15s;display:flex;flex-direction:column;align-items:center}
@@ -142,7 +143,7 @@ textarea{resize:none;line-height:1.65}
 .sl.e{border:1.5px dashed #b9b8b0;background:#ffffff40}
 .sl.f{background:#fff;padding:7px;box-shadow:0 1px 2px #0000001a,0 16px 30px -16px #0007}
 .sl img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
-.sl .pl{font-size:32px;font-weight:200;color:#8b8b86}
+.sl .pl{font-size:32px;font-weight:300;color:#8b8b86}
 .sl input{position:absolute;opacity:0;width:1px;height:1px}
 .sl:focus-within{outline:2px solid var(--ink);outline-offset:3px}
 .sl .x{position:absolute;top:-9px;right:-9px;width:30px;height:30px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:15px;padding:0;line-height:1;z-index:2}
@@ -182,7 +183,7 @@ textarea{resize:none;line-height:1.65}
 .ex{display:inline-block;font-size:12px;color:#6f6f69;background:#ffffffa0;border-radius:99px;padding:3px 12px;margin-top:10px}
 .blk{border-radius:28px;padding:22px 20px;margin-top:14px}
 .lab{font-family:var(--se);font-size:30px;line-height:1;margin:0 0 14px;letter-spacing:-.02em}
-.lab small{font-family:"Pretendard";font-size:13px;color:#6f6f69;margin-left:8px;letter-spacing:-.02em}
+.lab small{font-family:var(--se);font-size:13px;color:#6f6f69;margin-left:8px;letter-spacing:-.02em}
 .feel{display:flex;flex-wrap:wrap;gap:8px}
 .feel span{--g:79,125,93;background:linear-gradient(135deg,rgba(var(--g),.28),rgba(var(--g),.12));backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);border:1px solid #ffffffb3;box-shadow:inset 0 1px 0 #ffffffd9,0 6px 16px -10px rgba(var(--g),.6);color:var(--ink);border-radius:99px;padding:7px 15px;font-size:16px;font-weight:600}
 .feel span:nth-child(3n+2){--g:110,190,150}.feel span:nth-child(3n+3){--g:233,140,155}
