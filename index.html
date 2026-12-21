@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap">
 <style>
+@font-face{font-family:"29CM Editorial";src:url("29CM-Editorial-400.woff2") format("woff2");font-weight:400;font-display:swap}
 :root{color-scheme:light;--red:#4f7d5d;--mint:#9fcfb3;--pinkw:#f3b9c0;--gold:#d9a93c;--paper2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");--bg:#f5ecdc;--ink:#3a2a22;--mute:#8a7666;--line:#e6d8c2;--glass:#fffaf0c7;--se:"Instrument Serif",serif;--peach:#f3b9c0;--sage:#a9d4b8;--sky:#a9bdec}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper2),var(--bg);color:var(--ink);font:16px/1.55 "Pretendard",-apple-system,system-ui,sans-serif;letter-spacing:-.02em;overflow-x:clip;-webkit-tap-highlight-color:transparent;min-height:100vh}
@@ -64,8 +65,8 @@ textarea{resize:none;line-height:1.65}
 .title{position:absolute;left:42%;width:21%;top:30.5%;height:34%;gap:.9em;transition-delay:1s;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .8s,transform .8s;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#4a2e22}
 #v-intro.ready .title{opacity:1;transform:none}
 .title .s1{font-family:var(--se);font-style:italic;font-size:1em;color:#4f7d5d;margin:0;line-height:1.2}
-.title h1{margin:0;font-size:1.55em;line-height:1.45;font-weight:800;letter-spacing:-.05em}
-.title h1 em{font-family:var(--se);font-weight:400;font-size:1.4em;line-height:1;color:#4f7d5d;letter-spacing:-.02em}
+.title h1{margin:0;font-family:"29CM Editorial","Pretendard",serif;font-size:1.55em;line-height:1.45;font-weight:400;letter-spacing:-.03em}
+.title h1 em{font-style:normal;font-weight:400;font-size:1.25em;line-height:1;color:#4f7d5d;letter-spacing:-.02em}
 .title .s2{font-size:.72em;margin:0;color:#6a4a38;font-weight:500;line-height:1.45;word-break:keep-all}
 .snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .snow i{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fffdf5;opacity:.9;box-shadow:0 0 2px #0001;animation:fall var(--d) linear infinite;animation-delay:var(--l)}
@@ -207,6 +208,7 @@ textarea{resize:none;line-height:1.65}
 .nl li{background:#fff;border-radius:18px 18px 18px 6px;padding:10px 14px;box-shadow:0 4px 16px -12px #0005}
 .nl b{font-size:12.5px;color:#6f6f69;font-weight:600}
 .nl p{margin:1px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.none{text-align:center;color:#6f6f69;font-size:15px;line-height:1.6;padding:64px 24px}
 .nl li.emp{background:none;box-shadow:none;padding:0;color:#6f6f69;font-size:14px}
 .nf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .nf input{grid-column:1/-1}
@@ -223,14 +225,14 @@ textarea{resize:none;line-height:1.65}
 .card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.25,1,.35,1);cursor:pointer}
 .card.on{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:32px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:22px 20px 18px;display:flex;flex-direction:column;overflow:hidden;background:#ffffff7a;backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);box-shadow:inset 0 0 0 1px #ffffffc0,0 24px 50px -26px #0006}
-.face::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 45% at 10% 0%,var(--g1),#0000),radial-gradient(70% 50% at 100% 70%,var(--g2),#0000);opacity:.85}
+.face::before{content:"";position:absolute;inset:0;z-index:-1;background:#fffcf3}
 .back{transform:rotateY(180deg)}
 .fh{display:flex;justify-content:space-between;align-items:center}
 .fh b{font-family:var(--se);font-weight:400;font-size:46px;line-height:.85;letter-spacing:-.03em;color:#fff;filter:drop-shadow(0 2px 8px #0000001f)}
 .fh span{background:#fff;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fw{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;max-height:62px;overflow:hidden}
 .fw span{background:var(--red);color:#fff8ee;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
-.pol{position:relative;flex:1;margin:14px 0 8px}
+.pol{position:relative;flex:1;margin:16px 0 6px}
 .pol figure{position:absolute;margin:0;width:47%;aspect-ratio:.82;background:#fff;padding:5px;border-radius:14px;box-shadow:0 1px 2px #0000001a,0 12px 22px -12px #0007}
 .pol figure:nth-child(1){left:0;top:4%;rotate:-6deg;z-index:1}
 .pol figure:nth-child(2){right:0;top:0;rotate:5deg;z-index:2}
@@ -318,10 +320,6 @@ const ORN=['<path d="M8 20c4-6 10-8 14-6M12 17c-2-3-1-6 2-7M16 15c0-3 2-5 5-5" /
 const doo=(w,o)=>{const n=W.indexOf(w),orn=o?`<g transform="translate(${n%2?70:2} ${n%3?2:70}) scale(.9)"><g fill="${OC[n%3]}" filter="url(#wash)" opacity=".8">${ORN[n%3]}</g><g fill="none" stroke="#2a2420" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" filter="url(#wob)">${ORN[n%3]}</g></g>`:"";
  return `<svg viewBox="0 0 100 100" aria-hidden="true">${orn}<g transform="translate(2 2)"><g fill="${w.p}" stroke="${w.p}" stroke-width="1.8" stroke-opacity="1" filter="url(#wash)" opacity=".82" style="mix-blend-mode:multiply">${w.f}</g><g fill="${w.p}" stroke="none" filter="url(#wash2)" opacity=".38" style="mix-blend-mode:multiply" transform="translate(-1.5 1)">${w.f}</g></g><g fill="none" stroke="#2a2420" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" filter="url(#wob)">${w.ln}</g><g fill="none" stroke="#2a2420" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round" filter="url(#wob2)" opacity=".5" transform="translate(.6 -.5)">${w.ln}</g></svg>`};
 const GR=[["#f3b9c0","#a9d4b8"],["#a9d4b8","#f2dfa3"],["#a9bdec","#f3b9c0"],["#f2dfa3","#e98a92"],["#f3b9c0","#a9bdec"],["#e98a92","#a9d4b8"]];
-const SAMPLE=[
- {id:"ex1",ex:1,name:"민지",g:0,feel:["버팀","성장","감사"],moments:["첫 혼자 여행, 후쿠오카","이직하던 날","엄마랑 본 불꽃놀이"],photos:[],praise:"무서워도 결국 해낸 나, 정말 잘했어.",thanks:"매주 같이 뛰어 준 러닝 크루",picks:["move","read","sea"],wishes:[{k:"move",t:"하프 마라톤 완주"},{k:"read",t:"한 달에 책 두 권"},{k:"sea",t:"여름에 제주 바다 수영"}]},
- {id:"ex2",ex:1,name:"도윤",g:2,feel:["도전","설렘"],moments:["밴드 첫 공연","고양이 입양","친구들이랑 캠핑"],photos:[],praise:"하고 싶은 걸 미루지 않았어.",thanks:"늘 곁에 있어 준 친구들",picks:["music","travel","rest"],wishes:[{k:"music",t:"베이스 곡 열 개 카피"},{k:"travel",t:"제주에서 한 달 살기"},{k:"rest",t:"12시 전에 자기"}]},
-];
 
 let db=null,assets=null,live=false,cards=[],notes=[];
 let myId=ls.get("retroId",null),myLocal=ls.get("retroMine",null);
@@ -412,7 +410,7 @@ async function finish(){const b=$("sn");b.disabled=true;b.textContent="저장하
 
 function photoUrl(r,n){return (r===myLocal&&r.prev&&r.prev[n])||src((r.photos||[])[n])}
 function full(r,own){const ws=r.wishes||[];
- return `<div class="mh"><p class="kick">${own?"my 2026":"dear 2026"}</p><h1>${esc(r.name)}의 2026 회고</h1>${r.ex?'<span class="ex">예시 회고</span>':""}</div>
+ return `<div class="mh"><p class="kick">${own?"my 2026":"dear 2026"}</p><h1>${esc(r.name)}의 2026 회고</h1></div>
  <div class="blk glass"><p class="lab">feelings<small>2026년도는</small></p><div class="feel">${(r.feel||[]).map(f=>`<span>${esc(f)}</span>`).join("")}</div></div>
  <div class="blk glass"><p class="lab">moments<small>기억에 남는 순간</small></p><div class="photos">${[0,1,2].map(n=>{const u=photoUrl(r,n),m=(r.moments||[])[n]||"";if(!u&&!m)return"";return `<div class="sl ${u?"f":"e"}" style="--r:${ROT[n]}">${u?`<img src="${u}" alt="${esc(m||"사진")}" data-z>`:""}<span class="tagp"><span>${esc(m)}</span></span></div>`}).join("")}</div></div>
  ${r.praise?`<div class="blk glass"><p class="lab">praise<small>나에게 칭찬</small></p><p class="quote">${esc(r.praise)}</p></div>`:""}
@@ -429,24 +427,23 @@ $("v-mine").addEventListener("click",e=>{if(e.target.closest("[data-back]")){sho
  if(e.target.closest("#goall")){drawAll();show("v-all");return}zoom(e)});
 
 let cur=0,flip=new Set();
-const others=()=>{const o=cards.filter(c=>c.id!==myId);return o.length?o:SAMPLE};
+const others=()=>{const o=cards.filter(c=>c.id!==myId);return o};
 function cardHtml(r,i){const g=GR[(r.g??i)%GR.length];const ws=r.wishes||[];
  return `<div class="slot"><div class="card${flip.has(r.id)?" on":""}" data-i="${i}" role="button" tabindex="0" aria-label="${esc(r.name)}의 회고 카드, 탭하면 뒤집기">
- <div class="face" style="--g1:${g[0]};--g2:${g[1]}"><div class="fh"><b>2026</b><span>${esc(r.name)}${r.ex?" · 예시":""}</span></div>
-  <div class="fw">${(r.feel||[]).map(f=>`<span>${esc(f)}</span>`).join("")}</div>
+ <div class="face" style="--g1:${g[0]};--g2:${g[1]}"><div class="fh"><b>2026</b><span>${esc(r.name)}</span></div>
   <div class="pol">${[0,1,2].map(n=>{const u=src((r.photos||[])[n]),m=(r.moments||[])[n]||"";return `<figure><div class="ph">${u?`<img src="${u}" alt="${esc(m||"사진")}" loading="lazy">`:""}</div><figcaption><span>${esc(m)}</span></figcaption></figure>`}).join("")}</div>
-  ${r.praise?`<p class="fq"><small>나에게 칭찬</small>${esc(r.praise)}</p>`:""}<p class="turn">탭해서 2027 Wish List 보기</p></div>
+  </div>
  <div class="face back" style="--g1:${g[1]};--g2:${g[0]}"><div class="fh"><b>2027</b><span>${esc(r.name)}</span></div>
   <div class="tg">${(r.picks||[]).map(k=>{const w=wk(k);return w?`<span><i style="${sty(w)}"></i>${w.l}</span>`:""}).join("")}</div>
   <ul class="bw">${ws.map(w=>`<li>${esc(w.t)}</li>`).join("")||"<li>아직 Wish List가 없어요</li>"}</ul>
   <div class="more"><button type="button" data-open="${i}">전체 보기</button></div></div></div></div>`}
 function drawAll(){const L=others();
  $("v-all").innerHTML=`<div class="top"><button class="bk" data-back aria-label="내 회고로">${BK}</button></div>
- <div class="mh"><p class="kick">everyone</p><h1>모두의 회고</h1>${cards.filter(c=>c.id!==myId).length?"":'<span class="ex">아직 다른 회고가 없어서 예시를 보여 줘요</span>'}</div>
- <div class="deck" id="deck">${L.map(cardHtml).join("")}</div>
- <div class="nav"><button id="pv" aria-label="이전">←</button><div class="dots" id="dots">${L.map((_,i)=>`<i class="${i===cur?"a":""}"></i>`).join("")}</div><button id="nx" aria-label="다음">→</button></div>
+ <div class="mh"><p class="kick">everyone</p><h1>모두의 회고</h1></div>
+ ${L.length?`<div class="deck" id="deck">${L.map(cardHtml).join("")}</div>
+ <div class="nav"><button id="pv" aria-label="이전">←</button><div class="dots" id="dots">${L.map((_,i)=>`<i class="${i===cur?"a":""}"></i>`).join("")}</div><button id="nx" aria-label="다음">→</button></div>`:`<p class="none">아직 다른 회고가 없어요.<br>친구에게 링크를 보내 보세요.</p>`}
  <p class="st">${live?"":"아직 저장소가 연결되지 않았어요."}</p>`;
- const dk=$("deck");if(cur>=L.length)cur=0;dk.children[cur]?.scrollIntoView({inline:"center",block:"nearest"});
+ const dk=$("deck");if(!dk)return;if(cur>=L.length)cur=0;dk.children[cur]?.scrollIntoView({inline:"center",block:"nearest"});
  dk.addEventListener("scroll",()=>{const w=dk.children[0].offsetWidth+16;const n=Math.round(dk.scrollLeft/w);if(n!==cur){cur=n;[...$("dots").children].forEach((x,i)=>x.className=i===cur?"a":"")}},{passive:true})}
 const go=i=>$("deck").children[i]?.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
 $("v-all").addEventListener("click",e=>{const t=e.target;
@@ -463,8 +460,8 @@ function drawDetail(){if(!det)return;const r=cards.find(c=>c.id===det.id)||det;
  const keep=$("nt")?.value||"",kn=$("nn")?.value||"",foc=document.activeElement?.id;
  $("v-detail").innerHTML=`<div class="top"><button class="bk" data-back aria-label="목록으로">${BK}</button></div>${full(r,0)}
  <div class="blk glass notes"><h3>${esc(r.name)}에게 한마디</h3>
-  <ul class="nl">${ns.map(n=>`<li><b>${esc(n.from)}</b><p>${esc(n.text)}</p></li>`).join("")||`<li class="emp">${r.ex?"예시에는 남길 수 없어요.":"첫 응원을 남겨 주세요."}</li>`}</ul>
-  ${r.ex?"":`<form class="nf" id="nform"><input id="nn" maxlength="16" placeholder="내 이름" required><textarea id="nt" maxlength="150" placeholder="응원이나 덕담" required></textarea><button class="pill">보내기</button></form>`}</div>`;
+  <ul class="nl">${ns.map(n=>`<li><b>${esc(n.from)}</b><p>${esc(n.text)}</p></li>`).join("")||`<li class="emp">첫 응원을 남겨 주세요.</li>`}</ul>
+  ${`<form class="nf" id="nform"><input id="nn" maxlength="16" placeholder="내 이름" required><textarea id="nt" maxlength="150" placeholder="응원이나 덕담" required></textarea><button class="pill">보내기</button></form>`}</div>`;
  if($("nt")){$("nt").value=keep;$("nn").value=kn||mine()?.name||""}if(foc&&$(foc))$(foc).focus()}
 $("v-detail").addEventListener("click",e=>{if(e.target.closest("[data-back]")){show("v-all",false);return}zoom(e)});
 $("v-detail").addEventListener("submit",async e=>{e.preventDefault();if(!det)return;const n={id:rid(),to:det.id,from:$("nn").value.trim(),text:$("nt").value.trim(),at:Date.now()};if(!n.from||!n.text)return;
