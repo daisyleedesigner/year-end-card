@@ -116,8 +116,8 @@ textarea{resize:none;line-height:1.65}
 .bar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px}
 .bk{width:44px;height:44px;margin-left:-10px;border:0;background:none;display:grid;place-items:center}
 .bk svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.chipc{justify-self:center;display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px 12px;box-shadow:0 0 0 1px var(--line),0 4px 14px -10px #0004;font-size:14px;font-weight:600}
-.chipc i{display:flex;gap:3px}.chipc i b{width:5px;height:5px;border-radius:9px;background:#d7d6d0}.chipc i b.a{background:var(--red);width:12px}
+.chipc{justify-self:center;display:flex;align-items:center;justify-content:center}
+.chipc i{display:flex;gap:5px}.chipc i b{width:6px;height:6px;transition:width .25s;border-radius:9px;background:#d7d6d0}.chipc i b.a{background:var(--red);width:18px}
 .q{padding:16px 0 calc(130px + var(--kb,0px));flex:1}
 #v-step.kbd .q{padding-bottom:8px;flex:none}
 #v-step.kbd .foot{position:static;margin:0;width:100%;padding:8px 0 16px;background:none;max-width:none}
@@ -370,7 +370,7 @@ const S=[
 ];
 const V=$("v-step");
 function drawStep(){const q=S[step];if(!V._keep)V.classList.remove("kbd");
- V.innerHTML=`<div class="bar"><button class="bk" id="sb" aria-label="뒤로">${BK}</button><div class="chipc"><span>${step+1}/${S.length}</span><i>${S.map((_,i)=>`<b class="${i===step?"a":""}"></b>`).join("")}</i></div><span></span></div>
+ V.innerHTML=`<div class="bar"><button class="bk" id="sb" aria-label="뒤로">${BK}</button><div class="chipc" aria-label="${step+1}/${S.length} 단계"><i>${S.map((_,i)=>`<b class="${i===step?"a":""}"></b>`).join("")}</i></div><span></span></div>
  <div class="q"><h2>${q.h}</h2><p class="s">${q.s}</p>${q.r()}</div>
  <div class="foot"><p class="err" id="serr" role="alert"></p><button class="pill" id="sn">${q.last?"완료":"다음"}</button></div>`;
  okBtn();V.classList.remove("on");void V.offsetWidth;V.classList.add("on");scrollTo(0,0);
